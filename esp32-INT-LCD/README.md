@@ -1,17 +1,13 @@
-# ESP32 NTP Clock
+# ESP32 · Interrupción de botón y pantalla LCD I²C
 
-A simple clock that displays the time and date on an LCD1602 display. The time is synced via NTP.
+Un botón alterna entre un contador, el tiempo de actividad y la lectura de un potenciómetro. La interrupción activa una bandera y el bucle principal actualiza la pantalla.
 
-Use [Wokwi](https://marketplace.visualstudio.com/items?itemName=wokwi.wokwi-vscode) to simulate this project.
+| Elemento | Configuración del ejemplo |
+| --- | --- |
+| Botón | GPIO 18, resistencia pull-up interna, flanco de bajada |
+| Potenciómetro | GPIO 35, 3,3 V y GND |
+| LCD 16×2 | Dirección 0x27, SDA 21 y SCL 22 |
 
-## Building
+Abre esta carpeta en PlatformIO y compila el [programa](src/esp32-ntp-clock.ino) con `pio run`. Inicia Wokwi. Pulsa el botón tres veces y confirma que vuelve al modo inicial. En el tercer modo, gira el potenciómetro y comprueba que cambien la lectura y el porcentaje.
 
-This is a [PlatformIO](https://platformio.org) project. To build it, [install PlatformIO](https://docs.platformio.org/en/latest/core/installation/index.html), and then run the following command:
-
-```
-pio run
-```
-
-## Simulate the project
-
-To simulate this project, install [Wokwi for VS Code](https://marketplace.visualstudio.com/items?itemName=wokwi.wokwi-vscode). Open the project directory in Visual Studio Code, press **F1** and select "Wokwi: Start Simulator".
+La tensión mostrada es una estimación lineal. Para un montaje físico verifica que los niveles de I²C sean compatibles con 3,3 V. Usa adaptación de nivel si el módulo eleva las líneas a 5 V.
